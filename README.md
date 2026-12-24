@@ -1,21 +1,21 @@
-# Cardholder Mould Builder
+# Cardholder Mold Builder
 
-A single-page browser tool that designs a 3D-printed mould set for a
-wet-moulded leather cardholder. Enter your cards, leather and stitching, and it
-gives you the mould parts, drawings, patterns and build steps.
+A single-page browser tool that designs a 3D-printed mold set for a
+wet-molded leather cardholder. Enter your cards, leather and stitching, and it
+gives you the mold parts, drawings, patterns and build steps.
 
 ## Use it
 
 Open `planner.html` in a browser. There is nothing to install or build.
-An internet connection is needed for the Printed moulds view, 3MF export and
+An internet connection is needed for the Printed molds view, 3MF export and
 part labels, which load libraries from a CDN. The rest works offline.
 Projects and settings are saved in that browser only.
 
 ## What's in it
 
 - **3D preview**: the finished case closed, open or exploded, plus a
-  step-by-step guide to using the mould.
-- **Printed moulds**: the parts laid out on their print plates.
+  step-by-step guide to using the mold.
+- **Printed molds**: the parts laid out on their print plates.
 - **Drawings**: plan view and true-scale half section.
 - **Specs & checks**: sizes, and warnings when a setting won't work.
 - **Build list**: what to cut, print and buy, with flat patterns.
@@ -27,7 +27,7 @@ Minerva vacchetta, with a flap and snap.
 
 ## Downloads
 
-- **Mould for slicer (.zip)**: a 3MF, a specs text file and product images
+- **Mold for slicer (.zip)**: a 3MF, a specs text file and product images
 - **Plug only (.3mf)**
 - **OpenSCAD source (.scad)**, without the debossed labels
 - **1:1 paper patterns**
