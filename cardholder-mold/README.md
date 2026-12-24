@@ -4,12 +4,18 @@ A single-page browser tool that designs a 3D-printed mold set for a
 wet-molded leather cardholder. Enter your cards, leather and stitching, and it
 gives you the mold parts, drawings, patterns and build steps.
 
+![The builder, showing a 3D preview of the finished case](preview.jpg)
+
 ## Use it
 
-Open `index.html` in a browser. There is nothing to install or build.
-An internet connection is needed for the Printed molds view, 3MF export and
-part labels, which load libraries from a CDN. The rest works offline.
-Projects and settings are saved in that browser only.
+**[Open the Cardholder Mold Builder](https://nosleepcreative.github.io/3d-print-tools/cardholder-mold/)**, or download
+`index.html` and open it in a browser. There is nothing to install or build.
+
+A downloaded copy still needs the internet for the Printed molds view, 3MF
+export and part labels, which load libraries from a CDN.
+
+Projects and settings are saved in your browser, separately for the web version
+and a downloaded copy. Clearing the browser's site data deletes them.
 
 ## What's in it
 

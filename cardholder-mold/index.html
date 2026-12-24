@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardholder Mold Builder</title>
+<meta name="description" content="Design a 3D-printed mold set for a wet-molded leather cardholder: 3D preview, drawings, patterns and a print-ready 3MF.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b2622'/%3E%3Cpath d='M8 8h16v16H8z' fill='none' stroke='%23c98a4f' stroke-width='2.5'/%3E%3Cpath d='M8 8h8v16H8z' fill='%23c98a4f'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://nosleepcreative.github.io/3d-print-tools/cardholder-mold/">
+<meta property="og:title" content="Cardholder Mold Builder">
+<meta property="og:description" content="Design a 3D-printed mold set for a wet-molded leather cardholder: 3D preview, drawings, patterns and a print-ready 3MF.">
+<meta property="og:url" content="https://nosleepcreative.github.io/3d-print-tools/cardholder-mold/">
+<meta property="og:image" content="https://nosleepcreative.github.io/3d-print-tools/cardholder-mold/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
     --bg:#f4f1ec; --panel:#fffdf9; --panel2:#f7f2eb; --field:#fff; --ink:#2b2622; --ink2:#4a423b; --mute:#7a7068; --line:#ddd5ca;
@@ -92,12 +100,6 @@
   .sk{color:var(--mute);font-size:12.5px;white-space:nowrap}
   .sv{text-align:right;font-weight:600;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:0}
   .sv small{display:block;font-weight:400;font-size:11.5px;color:var(--mute);margin-top:1px;line-height:1.35}
-  .sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 10px}
-  .sechead h2.sec{margin:0}
-  .btn-reset{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;border:1.5px solid var(--accent);background:transparent;
-    color:var(--accent);font-size:13px;font-weight:650;cursor:pointer}
-  .btn-reset .ico{font-size:15px;line-height:1}
-  .btn-reset:hover{background:var(--accent);color:var(--accent-ink)}
   #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
     background:rgba(28,28,30,.96);color:#f2f2f2;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 10px 9px 14px;font-size:13px;
     display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:30}
@@ -110,7 +112,6 @@
   /* settings accordion */
   /* settings: each section is one column of rows; sections sit side by side (Cards | Leather, then the next pair) */
   #controls{display:flex;gap:28px;align-items:flex-start}
-  #controls .scol{flex:1 1 0;min-width:0}
   #controls details{border-top:1px solid var(--line);padding:2px 2px}
   #controls summary{font-weight:650;cursor:pointer;padding:11px 0;list-style:none;display:flex;align-items:center}
   #controls summary::-webkit-details-marker{display:none}
@@ -134,7 +135,7 @@
   .swatches button{width:28px;height:28px;border-radius:7px;border:2px solid var(--panel);outline:1px solid var(--line);cursor:pointer;padding:0}
   .swatches button.on{outline:2px solid var(--accent)}
   .foot{font-size:12px;color:var(--mute);margin-top:18px}
-  .foot button{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;font-size:12px}
+  .foot a{color:var(--accent)} .foot button{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;font-size:12px}
 
   /* parts tab */
   table.list{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -295,7 +296,7 @@
     </div>
     <div class="pbody">
       <div id="controls"></div>
-      <div class="foot">Inspired by Leathercraft Berlin, “Wet Moulded Leather Cigarette Case” (YouTube kdLM0ge-Zdo). All units mm. Settings are kept in this browser · <button id="bReset2">Reset to defaults</button></div>
+      <div class="foot">Inspired by Leathercraft Berlin, “Wet Moulded Leather Cigarette Case” (YouTube kdLM0ge-Zdo). All units mm. Settings are kept in this browser · <button id="bReset2">Reset to defaults</button> · <a href="https://nosleepcreative.github.io/3d-print-tools/" target="_blank" rel="noopener">More tools</a> · <a href="https://github.com/nosleepcreative/3d-print-tools" target="_blank" rel="noopener">Source</a></div>
     </div>
   </aside>
 
@@ -353,7 +354,6 @@
             </div>
           </div>
         </div>
-        <div class="card"><h3>Target design</h3><img src="reference.jpg" alt="Reference: molded front shell with a wide curved opening, full-width lined flap with snap" style="display:block;max-width:100%;max-height:300px;border-radius:8px" onerror="this.closest('.card').style.display='none'"></div>
       </div>
 
       <div id="specs" class="tab rpane">
@@ -447,12 +447,12 @@ const PARAMS = [
   {g:'Flange & stitching', id:'holeD', label:'Hole size in printed guides', min:1, max:3.5, step:0.1, def:2, u:'mm',
     help:'Stitch holes in the stitch-hole guide and the back-panel template. Printed holes come out smaller than modelled; 2 mm takes a scratch awl or a fine pen.'},
   {g:'Flange & stitching', id:'openStyle', type:'select', label:'Opening shape', def:'curve',
-    opts:[['curve','Wide curve (reference)'],['notch','Thumb notch (video)'],['straight','Straight']]},
+    opts:[['curve','Wide curve'],['notch','Thumb notch (video)'],['straight','Straight']]},
   {g:'Flange & stitching', id:'notchW', label:'Opening dip width', min:10, max:140, step:1, def:84, u:'mm'},
   {g:'Flange & stitching', id:'notchD', label:'Opening dip depth', min:2, max:30, step:0.5, def:12, u:'mm'},
 
   {g:'Back panel', id:'style', type:'select', label:'Back style', def:'flap',
-    opts:[['flap','Flap + snap (reference)'],['tall','Taller back'],['flush','Flush with opening']]},
+    opts:[['flap','Flap + snap'],['tall','Taller back'],['flush','Flush with opening']]},
   {g:'Back panel', id:'backExt', label:'Back extends above opening', min:0, max:40, step:0.5, def:10, u:'mm', help:'Used with “Taller back”.'},
   {g:'Back panel', id:'flapBelow', label:'Flap reaches below opening', min:5, max:50, step:0.5, def:40, u:'mm',
     help:'The flap folds just above the card tops, then comes down the front this far past the opening line.'},
@@ -778,7 +778,7 @@ const NS = 'vector-effect="non-scaling-stroke"';
 
 // ---------- plan view ----------
 function drawPlan(m,p){
-  const pad = 16, oT = m.oy-m.ol/2, oB = m.oy+m.ol/2, yTop = Math.min(oT, m.Lp/2 - m.Ls - m.cl, m.flap ? m.foldY : 0) - pad, yBtm = oB + pad;
+  const pad = Math.max(16, m.ow/8.5), oT = m.oy-m.ol/2, oB = m.oy+m.ol/2, yTop = Math.min(oT, m.Lp/2 - m.Ls - m.cl, m.flap ? m.foldY : 0) - pad, yBtm = oB + pad;
   const W = m.ow+2*pad, Hh = yBtm - yTop, fs = Math.max(W,Hh)/38;
   let s = '';
   if (LAY.base) s += `<path d="${ptsPath(outerPts(m))}" fill="#e8ecf8" stroke="#9aa9d6" ${NS}/>`;
@@ -816,8 +816,7 @@ function drawPlan(m,p){
     s += dimV(-m.ow/2-pad*0.3, -m.Lp/2, m.Lp/2, `plug ${f1(m.Lp)}`, fs, '#2f5bea');
     s += dimH(-m.tw/2, m.tw/2, oB+pad*0.7, `shell ${f1(m.tw)}`, fs, '#8b4513');
     s += dimV(m.ow/2+pad*0.65, m.yCut, m.yBot, `${f1(m.yBot-m.yCut)}`, fs, '#8b4513');
-    s += dimH(-m.ow/2, m.ow/2, oB+pad*0.25+fs*0.2, '', fs*0.6, '#6b7bb0');
-    s += `<text x="${m.ow/2}" y="${oB+pad*0.25+fs*1.2}" font-size="${fs*0.75}" text-anchor="end" fill="#6b7bb0">mold ${f1(m.ow)} × ${f1(m.ol)}</text>`;
+    s += dimH(-m.ow/2, m.ow/2, oB+pad*0.25+fs*0.2, `mold ${f1(m.ow)} × ${f1(m.ol)}`, fs*0.75, '#6b7bb0');
   }
   const svg = document.getElementById('plan');
   svg.setAttribute('viewBox', `${-W/2} ${yTop} ${W} ${Hh}`);
@@ -846,8 +845,9 @@ function offsetPoly(pts, t){ // offset to the left of travel direction (z up)
 }
 function drawSection(m,p){
   const final = SECMODE==='final';
-  const xMax = m.ow/2 + 6, zMin = -Math.max(p.baseT, m.tb + m.tl) - 4, zMax = Math.max(m.H + m.t, m.t + p.frameT) + 9;
-  const W = xMax + 8, Hh = zMax - zMin, fs = W/30;
+  const xMax = m.ow/2 + 6, W = xMax + 8, fs = W/30;
+  const zTop = Math.max(m.H + m.t, m.t + p.frameT), zMin = -Math.max(p.baseT, m.tb + m.tl) - 4, zMax = zTop + Math.max(9, fs*2.6);   // room above for two labels
+  const Hh = zMax - zMin;
   const Y = z => -z;  // flip
   const poly = pts => 'M' + pts.map(q=>`${q[0]},${Y(q[1])}`).join('L') + 'Z';
   let s='';
@@ -890,8 +890,8 @@ function drawSection(m,p){
   s += dimH(0, m.Wp/2, Y(zMin+1.5), `½ plug ${f1(m.Wp/2)}`, fs, '#2f5bea');
   s += dimV(-2.5, Y(0), Y(m.H), `${f1(m.H)}`, fs, '#2f5bea');
   s += `<line x1="0" y1="${Y(zMin)}" x2="0" y2="${Y(zMax)}" stroke="#999" stroke-dasharray="4 3" ${NS}/>`;
-  s += `<text x="${m.Wp/2+m.t+2}" y="${Y(m.H+m.t)-fs*0.4}" font-size="${fs*0.8}" fill="#555">${f1(m.t)} ±${f2(p.tTol)} leather</text>`;
-  if (!final) s += `<text x="${m.ww/2+1}" y="${Y(m.t+p.frameT)-fs*0.3}" font-size="${fs*0.75}" fill="#4d6ad8">gap ${f2(m.g)}</text>`;
+  s += `<text x="${m.Wp/2-m.Re}" y="${Y(m.H+m.t)-fs*0.4}" font-size="${fs*0.8}" text-anchor="end" fill="#555">${f1(m.t)} ±${f2(p.tTol)} leather</text>`;
+  if (!final) s += `<path d="M${m.ww/2-m.g/2},${Y(m.t+p.frameT)}V${Y(zTop)-fs*2}h${-fs*0.4}" fill="none" stroke="#4d6ad8" ${NS}/><text x="${m.ww/2-m.g/2-fs*0.6}" y="${Y(zTop)-fs*1.75}" font-size="${fs*0.75}" text-anchor="end" fill="#4d6ad8">gap ${f2(m.g)}</text>`;
   const svg = document.getElementById('section');
   svg.setAttribute('viewBox', `${-6} ${-zMax} ${W} ${Hh}`);
   svg.innerHTML = s;

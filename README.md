@@ -3,14 +3,18 @@
 Small browser tools for designing things to 3D print. Each one is a single HTML
 file with nothing to install or build.
 
+**[Open the tools](https://nosleepcreative.github.io/3d-print-tools/)**
+
+[![The Cardholder Mold Builder, showing a 3D preview of the finished case](cardholder-mold/preview.jpg)](https://nosleepcreative.github.io/3d-print-tools/cardholder-mold/)
+
 | Tool | What it does |
 |---|---|
-| [Cardholder Mold Builder](cardholder-mold/) | Designs a printed mold set for a wet-molded leather cardholder |
+| [Cardholder Mold Builder](https://nosleepcreative.github.io/3d-print-tools/cardholder-mold/) ([details](cardholder-mold/README.md)) | Designs a printed mold set for a wet-molded leather cardholder |
 
 ## Use a tool
 
-Download the repo (**Code → Download ZIP**), unzip it and open `index.html`.
-It lists the tools. Each tool's folder has a README with the details.
+Open the link above. To keep a copy on your computer, choose
+**Code → Download ZIP**, unzip it and open the `index.html` in the tool's folder.
 
 ## Add a tool
 
