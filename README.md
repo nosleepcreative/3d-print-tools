@@ -19,3 +19,7 @@ It lists the tools. Each tool's folder has a README with the details.
 3. Add a line to the table above and to the list in the main `index.html`.
 
 The landing page's look is described in [DESIGN.md](DESIGN.md).
+
+## License
+
+[MIT](LICENSE)
